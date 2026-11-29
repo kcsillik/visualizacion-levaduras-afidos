@@ -1,188 +1,113 @@
-# Análisis exploratorio y visualización de respuestas de áfidos a tratamientos con levaduras
+# Levaduras, pulgones y repollos
 
-**Autora:** Karolina Csillik Concha  
-**Curso:** Visualización de datos  
-**Herramientas principales:** R, RStudio y GitHub  
-**Estado del proyecto:** desarrollo inicial, con scripts de importación y visualización disponibles.
+Proyecto de **Karolina Csillik Concha** para el curso **Visualización de Datos Medioambientales**.
 
-> **Todos los datos utilizados en este proyecto son simulados y tienen fines exclusivamente didácticos.** No corresponden a resultados experimentales de la tesis ni constituyen evidencia de eficacia de los tratamientos con levaduras.
+**Todos los datos y resultados son simulados y tienen fines didácticos. No son resultados experimentales de la tesis ni evidencia de eficacia de las levaduras.**
 
-## Resumen del proyecto
+## Qué contiene el proyecto final
 
-Este proyecto utiliza datos simulados basados en la metodología de mi tesis para desarrollar un flujo de organización, análisis exploratorio y visualización en R. El tema de investigación corresponde a la respuesta de *Myzus persicae* y *Brevicoryne brassicae* frente a tratamientos con levaduras en plantas de repollo.
+Una página narrativa reproducible con tres hallazgos sobre abundancia de pulgones, reproducción y supervivencia, y tamaño final de las plantas de repollo (*Brassica oleracea* var. *capitata*).
 
-El conjunto de datos representa dos ensayos complementarios. El primero considera recuentos de áfidos por planta en tres momentos de evaluación y permite explorar diferencias poblacionales entre tratamientos. El segundo reúne registros diarios de desarrollo, supervivencia y reproducción de individuos, junto con tablas de vida y parámetros demográficos.
-
-El propósito del repositorio es practicar la preparación de datos, la elaboración de gráficos y la interpretación de patrones descriptivos, manteniendo explícitas las unidades de observación y las limitaciones de la simulación. Lo aprendido se aplicará posteriormente al análisis de los datos reales de la tesis.
-
-## Objetivos
-
-### Objetivo general
-
-Desarrollar un flujo reproducible de análisis exploratorio y visualización de datos simulados sobre la respuesta poblacional y demográfica de dos especies de áfidos a tratamientos con levaduras en plantas de repollo.
-
-### Objetivos específicos
-
-1. Organizar e importar los datos de ambos ensayos, conservando sus identificadores, tratamientos, bloques temporales y niveles de observación.
-2. Describir y visualizar la variación de los recuentos poblacionales, la supervivencia y la reproducción entre tratamientos y especies.
-3. Documentar el procedimiento de análisis y sus limitaciones, diferenciando los patrones de la simulación de las conclusiones que podrían obtenerse con datos experimentales reales.
+- [Fuente del informe en Quarto](index.qmd).
+- [Informe HTML generado](docs/index.html): descargar y abrir en un navegador, o publicar la carpeta `docs/` con GitHub Pages.
+- [Guía para ejecutar y subir la actualización](documentacion/guia-actualizacion.md).
+- [Revisión de la rúbrica y pendientes personales](documentacion/revision-rubrica.md).
+- [Guía breve para entender el código](documentacion/entender-el-codigo.md).
 
 ## Preguntas exploratorias
 
-1. ¿Cómo cambian los recuentos simulados de áfidos por planta entre los días 14, 21 y 28 posteriores a la inoculación?
-2. ¿Qué diferencias descriptivas se observan entre los tratamientos y cómo varían entre *M. persicae* y *B. brassicae*?
-3. ¿Qué variabilidad existe entre plantas de un mismo tratamiento, especialmente al finalizar el primer ensayo?
-4. ¿Cómo se distribuyen la supervivencia y la reproducción a lo largo de la vida de las cohortes simuladas del segundo ensayo?
-5. ¿Cómo influyen las medidas repetidas, los datos ausentes y los registros posteriores a la muerte en la preparación e interpretación de los datos?
+1. ¿Qué tratamientos tienen menos pulgones que el control al día 28 y cómo cambia el patrón entre especies?
+2. ¿Se obtiene la misma conclusión al comparar la reproducción y la duración de la vida de los pulgones?
+3. ¿Cómo cambia el tamaño final de las plantas entre tratamientos, con y sin pulgones?
 
-## Fuentes de datos
+Los tres hallazgos, sus tablas y su interpretación están integrados en `index.qmd`. La página calcula sus cifras desde el Excel al renderizarse, sin copiar manualmente resultados.
 
-La fuente de entrada es el archivo [`datos/datos-simulados-levaduras-afidos.xlsx`](datos/datos-simulados-levaduras-afidos.xlsx), elaborado previamente como simulación didáctica para el curso.
+![Datos simulados: comparación con el control al día 28](figuras/final/e1-reduccion-dia28-simulado.png)
 
-Según la documentación de [`datos/README.md`](datos/README.md), este archivo conserva el contenido del Excel original `Datos_simulados_levaduras_afidos_RStudio.xlsx`; únicamente se modificaron su nombre y ubicación para ajustarlos a la organización del repositorio. La documentación de integridad del archivo también se encuentra en esa carpeta.
+## Datos y unidades de observación
 
-El Excel contiene los datos de ambos ensayos y su documentación asociada. Se mantiene como fuente de entrada: los scripts leen su contenido, pero no deben sobrescribirlo ni generar una nueva simulación en su reemplazo.
+**P1 = *Brevicoryne brassicae*. P2 = *Myzus persicae*. L0 = agua de la llave.** En el ensayo de morfología, P0 significa sin áfidos.
 
-### Descripción del primer ensayo
+| Componente | Unidades independientes | Registros | Tratamientos |
+|:--|--:|--:|:--|
+| Primer ensayo de antibiosis | 180 plantas | 540 recuentos | L0, L1, L2, L3, L5, L6, L7, L8 y L9 |
+| Segundo ensayo de antibiosis | 60 plantas con un individuo focal | 1.294 filas diarias | L0, L7 y L8 |
+| Morfología | 90 plantas independientes de los otros ensayos | 90 filas | L0, L7 y L8 × P0, P1 y P2 |
 
-La simulación representa **180 plantas**, distribuidas entre **nueve tratamientos**, **dos especies de áfidos** y **cinco bloques temporales**. Los tratamientos corresponden a ocho cepas de levaduras y un control.
+El primer ensayo tiene cinco bloques temporales y diez plantas por especie y tratamiento en total, no diez por bloque. Los días 14, 21 y 28 son posteriores a la inoculación; la ninfa inicial se establece al día 1. Los 540 recuentos son medidas repetidas sobre 180 plantas.
 
-Los recuentos se realizan a los **14, 21 y 28 días posteriores a la inoculación**, por lo que se dispone de **540 registros de recuento**. Estas observaciones corresponden a medidas repetidas sobre las mismas plantas; no representan 540 unidades experimentales independientes.
+El segundo ensayo contiene diez individuos por cohorte. Sus filas diarias terminan con la muerte de cada individuo; la supervivencia conserva siempre el denominador inicial de diez. Los ceros de reproducción son datos válidos; los `NA` de una etapa que no se completó se conservan.
 
-El script de análisis resume los datos por especie, tratamiento y día de evaluación, y comprueba que cada combinación contenga diez plantas. Los resúmenes actuales agrupan las plantas de los bloques temporales y no estiman por separado un efecto del bloque.
+La selección L8/L7 se toma de la hoja `Seleccion` de la fuente. Su regla usa comparaciones por especie, bloque y fecha. No se confunde con el orden de medias de una sola fecha. La morfología se mide una sola vez al final y no representa una tasa de crecimiento.
 
-### Descripción del segundo ensayo
+## Fuente actual y versiones anteriores
 
-La simulación representa **60 plantas**, con un individuo focal por planta, y considera **dos cepas seleccionadas y un control** para las dos especies de áfidos.
+La entrega final utiliza exclusivamente:
 
-Incluye registros diarios de estadio de desarrollo, supervivencia y producción de ninfas, además de resúmenes individuales y tablas de vida. El código calcula los parámetros demográficos por cohorte definida por especie y tratamiento, no como una estimación independiente para cada individuo.
+`datos/originales/datos-completos-simulados-2026.xlsx`
 
-Las filas posteriores a la muerte permiten conservar la estructura temporal de la tabla. No representan nuevos individuos ni nuevas observaciones de supervivencia positiva.
+Es una copia exacta del adjunto `DATOS_COMPLETOS_SIMULADOS_LEVADURAS_AFIDOS(1).xlsx`, con 26 hojas. No se alteraron celdas, fórmulas ni observaciones. El [diccionario exportado](datos/procesados/diccionario-fuente-simulada.csv), los supuestos y las decisiones del Excel documentan el escenario. Más detalles en [datos/README.md](datos/README.md).
 
-### Hojas utilizadas
+El archivo `datos/datos-simulados-levaduras-afidos.xlsx` y los cinco scripts previos permanecen para conservar las actividades del curso. **Es otra versión de la simulación. No debe reemplazarse por el Excel nuevo**, porque cambian los nombres de hojas, los códigos y la estructura del seguimiento diario. Los scripts anteriores no forman parte del flujo final.
 
-| Hoja del Excel | Contenido y función en el análisis |
-|---|---|
-| `E1_recuentos` | Recuentos de áfidos del primer ensayo en las distintas fechas de evaluación. |
-| `E1_plantas` | Información de las plantas del primer ensayo. |
-| `E2_diario` | Seguimiento diario de los individuos del segundo ensayo. |
-| `E2_individuos` | Resúmenes individuales del segundo ensayo. |
-| `E2_tabla_vida` | Tabla de vida incluida en el Excel. |
-| `E2_parametros` | Parámetros demográficos del Excel utilizados para contrastar los cálculos realizados en R. |
+## Organización y flujo
 
-## Organización del proyecto
+| Ruta | Función |
+|:--|:--|
+| `datos/originales/` | Excel de entrada del proyecto final, sin modificar |
+| `datos/procesados/` | CSV exportados por el análisis, con sus identificadores |
+| `scripts/00-instalar-paquetes.R` | Preparación de paquetes, solo si hace falta |
+| `scripts/00-ejecutar-final.R` | Ejecuta el flujo final completo |
+| `scripts/final/01-importar-validar.R` | Importa y comprueba estructura, códigos y coherencia |
+| `scripts/final/02-resumir.R` | Calcula resúmenes, tabla de vida y demografía puntual |
+| `scripts/final/03-graficar.R` | Genera cinco gráficos con colores consistentes |
+| `resultados/final/` | Tablas, validaciones y registro del entorno utilizado |
+| `figuras/final/` | Cinco gráficos PNG a 300 dpi |
+| `index.qmd` | Relato, tablas y gráficos de una sola página |
+| `_quarto.yml` y `estilos.css` | Configuración y aspecto del informe |
+| `docs/index.html` | Página generada, lista para publicarse |
+| `documentacion/` | Guías, revisión de la rúbrica y límites del análisis |
 
-```text
-visualizacion-levaduras-afidos/
-├── README.md
-├── visualizacion-levaduras-afidos.Rproj
-├── datos/
-│   ├── README.md
-│   └── datos-simulados-levaduras-afidos.xlsx
-├── scripts/
-│   ├── 01-importar-datos.R
-│   └── 02-visualizar-datos.R
-└── figuras/
-    └── README.md
+Los scripts usan rutas relativas al proyecto. Las salidas pueden regenerarse; los originales no se sobrescriben. Las actividades anteriores permanecen fuera de `scripts/final/`.
+
+## Cómo reproducirlo
+
+1. Descarga o clona el repositorio y abre `visualizacion-levaduras-afidos.Rproj` en RStudio.
+2. Instala los paquetes necesarios una sola vez:
+
+```r
+source("scripts/00-instalar-paquetes.R")
 ```
 
-La carpeta `datos/` conserva la fuente de entrada y su documentación. La carpeta `scripts/` contiene el código de importación y análisis, mientras que `figuras/` está destinada a los gráficos exportados.
+3. Ejecuta el análisis completo desde la consola de R:
 
-Los nombres descriptivos utilizan minúsculas, guiones y caracteres sin tildes ni espacios. Se mantienen las convenciones `README.md`, `.Rproj` y `.R`. Las rutas de los scripts son relativas a la carpeta principal del proyecto, de modo que no dependan de una ubicación particular en un computador.
+```r
+source("scripts/00-ejecutar-final.R", encoding = "UTF-8")
+```
 
-## Diccionario preliminar de datos
+4. Abre `index.qmd` y pulsa **Render**. Se necesita la aplicación Quarto. La página se guarda en `docs/index.html`.
 
-La siguiente tabla resume las variables utilizadas explícitamente en los scripts disponibles. No sustituye el diccionario completo contenido en el Excel.
+Alternativa para el paso 4, en la pestaña **Terminal** de RStudio:
 
-| Variable | Descripción |
-|---|---|
-| `codigo_especie` | Código que identifica la especie de áfido. |
-| `especie` | Nombre de la especie de áfido. |
-| `tratamiento` | Código del tratamiento asignado. |
-| `bloque_temporal` | Identificador del bloque temporal. |
-| `id_planta` | Identificador de la planta; permite reconocer sus mediciones repetidas. |
-| `dias_post_inoculacion` | Tiempo transcurrido desde la inoculación, expresado en días. |
-| `total_afidos` | Recuento total de áfidos por planta y fecha de evaluación. |
-| `id_individuo` | Identificador del individuo focal del segundo ensayo. |
-| `edad_dias` | Edad al inicio del intervalo de seguimiento diario, en días. |
-| `estadio` | Categoría registrada: `N1`, `N2`, `N3`, `N4`, `adulta` o `muerta`. |
-| `vivo_inicio` | Indicador de supervivencia al inicio del intervalo; se utiliza para contar los individuos vivos. |
-| `evento_muerte` | Indicador del evento de muerte durante el seguimiento. |
-| `ninfas_producidas` | Número de ninfas producidas durante el intervalo diario. |
-| `origen_dato` | Identificación del origen simulado; el script verifica el valor `simulado_didactico` en los recuentos del primer ensayo. |
+```bash
+quarto render
+```
 
-La codificación utilizada en los scripts es `L0`, `L1`, `L2`, `L3`, `L5`, `L6`, `L7`, `L8` y `L9`. El código `L0` corresponde al control. Se conserva esta codificación sin introducir ni renumerar tratamientos.
+No hay que instalar paquetes dentro del análisis. Si falta alguno, el flujo se detiene con un mensaje. Las versiones efectivamente utilizadas quedan en `resultados/final/session-info.txt`. El flujo reproduce el análisis del Excel conservado; no promete recrear todos los sorteos de la simulación original a partir de sus semillas.
 
-## Tratamiento preliminar de datos ausentes y control de calidad
+## Alcance de los resultados
 
-La importación reconoce las celdas vacías como valores ausentes (`NA`). Los valores ausentes relacionados con el desarrollo de individuos que murieron antes de completar una etapa no deben reemplazarse automáticamente por cero.
+El trabajo es exploratorio: describe patrones y dispersión, conserva las unidades experimentales e incluye las limitaciones de la simulación. Los resúmenes agrupan los bloques temporales sin ajustar un modelo. No se presentan p-valores ni conclusiones de eficacia biológica.
 
-Un cero de reproducción y una medición ausente tienen significados diferentes. Los individuos que murieron sin reproducirse deben conservar su fecundidad total igual a cero, mientras que los tiempos de desarrollo no observados deben mantenerse como ausentes cuando corresponda.
+La tabla de vida y los parámetros puntuales se recalculan desde las historias diarias y se contrastan con el Excel. Los intervalos y el bootstrap de la fuente se conservan como material complementario; este flujo no vuelve a ejecutarlos. Las variables latentes del generador no se utilizan como mediciones observadas.
 
-Los scripts incluyen comprobaciones del número de registros, plantas e individuos; del origen simulado de los recuentos; de la ausencia de producción de ninfas en registros incompatibles con la reproducción; y del número total de eventos de muerte. También incorporan una comparación entre los parámetros calculados en R y los incluidos en el Excel.
+## Uso de inteligencia artificial
 
-El cálculo actual de medias y desviaciones estándar del primer ensayo no elimina automáticamente valores ausentes. Si se incorporan nuevos faltantes, será necesario revisar su tratamiento y comunicar el número de observaciones válidas utilizado en cada resumen.
+Se utilizó ChatGPT como apoyo para revisar la rúbrica, organizar esta actualización, adaptar y revisar el código de R, preparar gráficos y redactar una versión inicial del relato. La base fue simulada previamente con apoyo de IA y no contiene resultados experimentales de la tesis. La revisión y ejecución personal del proyecto forman parte de la preparación de la entrega; el código debe poder explicarse con palabras propias.
 
-## Estadísticas descriptivas
+## Documentación de las herramientas
 
-El script [`02-visualizar-datos.R`](scripts/02-visualizar-datos.R) contiene el cálculo del número de plantas, la media, la desviación estándar y el error estándar de los recuentos, agrupados por especie, tratamiento y día de evaluación.
-
-Para el segundo ensayo, el código construye una tabla de vida a partir de los registros diarios y calcula supervivencia (`lx`), reproducción media por individuo vivo (`mx`) y maternidad neta por edad (`lxmx`). También calcula `R0`, `rm_dia`, `lambda_diaria` y `T_dias` por cohorte.
-
-Estos procedimientos están implementados en los scripts, pero este README todavía no presenta una tabla de resultados numéricos verificados.
-
-## Análisis exploratorio y visualizaciones
-
-El código disponible incluye seis visualizaciones:
-
-| Objeto en R | Visualización | Propósito |
-|---|---|---|
-| `g1` | Curvas de recuento promedio por tratamiento, separadas por especie. | Examinar la evolución entre los días 14, 21 y 28. |
-| `g2` | Diagramas de caja con observaciones individuales al día 28. | Mostrar la distribución de los recuentos y la variación entre plantas. |
-| `g3` | Gráfico de reducción relativa conjunta respecto del control. | Ordenar descriptivamente las cepas dentro de la simulación. |
-| `g4` | Curvas escalonadas de supervivencia. | Comparar la proporción de individuos vivos a lo largo de la edad. |
-| `g5` | Curvas de maternidad neta por edad. | Visualizar la producción de ninfas por individuo inicial y día. |
-| `g6` | Curvas de supervivencia por edad y estadio. | Describir la distribución de los individuos entre estadios durante el seguimiento. |
-
-### Recuentos poblacionales y comparación con el control
-
-La primera figura muestra las medias por tratamiento. Aunque el script calcula la desviación estándar y el error estándar, la versión actual de esta figura no incorpora barras ni bandas de dispersión. Su incorporación constituye una mejora pendiente.
-
-La comparación con el control utiliza la expresión `1 - media_tratamiento / media_control` para cada combinación de especie y fecha. El código promedia las seis reducciones correspondientes a dos especies y tres fechas para ordenar las cepas y marcar las dos primeras. Un valor negativo indica un recuento medio superior al control.
-
-Este ordenamiento describe únicamente los datos simulados y no constituye una selección validada de cepas para su aplicación experimental.
-
-### Supervivencia, reproducción y parámetros demográficos
-
-Las visualizaciones del segundo ensayo distinguen supervivencia, reproducción y estadio de desarrollo. Los parámetros demográficos se calculan para cada cohorte, conservando la identificación por especie y tratamiento.
-
-Los diez individuos que integran cada cohorte en el esquema del script no se consideran diez estimaciones independientes de los parámetros demográficos. El código actual no incluye pruebas de hipótesis ni procedimientos de remuestreo para cuantificar la incertidumbre de estos parámetros.
-
-### Figuras disponibles en el repositorio
-
-El proyecto ya cuenta con una primera figura guardada en la carpeta `figuras/`, como parte del avance del análisis exploratorio.
-
-La documentación de las visualizaciones se completará con una descripción de las variables representadas, las medidas de resumen utilizadas y una interpretación de los principales patrones observados. Las figuras restantes se incorporarán a medida que se revisen y exporten desde R.
-
-Las visualizaciones corresponden a datos simulados con fines didácticos y no constituyen evidencia de eficacia de los tratamientos.
-
-Los títulos de las figuras deben identificar expresamente que se trata de datos simulados.
-
-## Herramientas utilizadas
-
-| Herramienta | Uso en el proyecto |
-|---|---|
-| R y RStudio | Ejecución y organización del análisis mediante el archivo `.Rproj`. |
-| `readxl` | Lectura de las hojas del archivo Excel. |
-| `dplyr` | Transformación, agrupación y resumen de los datos. |
-| `tidyr` | Reorganización de tablas para determinadas visualizaciones. |
-| `ggplot2` | Construcción y exportación de gráficos. |
-| GitHub | Organización y publicación de los archivos y su historial de cambios. |
-
-## Estado actual del proyecto y hallazgos preliminares
-
-El repositorio dispone de una estructura de carpetas, un archivo de proyecto de RStudio, la documentación de los datos y dos scripts con procedimientos de importación, comprobación, resumen y visualización.
-
-La siguiente etapa es documentar la ejecución completa, revisar sus salidas y publicar las figuras y tablas correspondientes. La presencia del código no se presenta como garantía de que todas sus comprobaciones hayan sido ejecutadas satisfactoriamente.
-
-Todavía no se incorporan aquí hallazgos numéricos ni se identifican tratamientos con una respuesta superior. Esa interpretación debe basarse en las salidas revisadas y referirse siempre a la simulación.
+- [Quarto con R](https://quarto.org/docs/computations/r.html).
+- [Publicación de Quarto en GitHub Pages](https://quarto.org/docs/publishing/github-pages.html).
+- [Configuración de la fuente de GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+- [readxl](https://readxl.tidyverse.org/), [dplyr](https://dplyr.tidyverse.org/), [tidyr](https://tidyr.tidyverse.org/) y [ggplot2](https://ggplot2.tidyverse.org/).

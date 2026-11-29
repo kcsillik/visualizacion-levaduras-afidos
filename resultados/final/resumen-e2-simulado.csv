@@ -1,0 +1,7 @@
+"codigo_especie","especie","tratamiento","n_individuos","n_adultos","supervivencia_adulta_pct","fecundidad_media","desviacion_fecundidad","longevidad_media","desviacion_longevidad","desarrollo_preadulto_media","es_simulado","origen_dato"
+"P1","Brevicoryne brassicae","L0",10,8,80,38.7,29.6424995197399,21,8.90692614392492,8.125,TRUE,"simulado_didactico"
+"P1","Brevicoryne brassicae","L7",10,9,90,25.7,17.5122179571229,22.3,7.83226943129796,9.55555555555556,TRUE,"simulado_didactico"
+"P1","Brevicoryne brassicae","L8",10,7,70,16.4,12.8944432476422,17.4,9.10677403548223,9.28571428571429,TRUE,"simulado_didactico"
+"P2","Myzus persicae","L0",10,9,90,36.3,19.5109655777918,23.3,8.79456903119445,8.44444444444444,TRUE,"simulado_didactico"
+"P2","Myzus persicae","L7",10,5,50,11.5,14.0336896233473,14.6,10.5955965696447,10.2,TRUE,"simulado_didactico"
+"P2","Myzus persicae","L8",10,9,90,29,17.4228457938293,24.8,7.800284895082,10.4444444444444,TRUE,"simulado_didactico"
