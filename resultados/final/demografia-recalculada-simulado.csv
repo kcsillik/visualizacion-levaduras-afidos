@@ -1,7 +1,0 @@
-"codigo_especie","especie","tratamiento","R0","rm","lambda","T","es_simulado","origen_dato"
-"P1","Brevicoryne brassicae","L0",38.7,0.279381556991315,1.32231178493315,13.0854722101408,TRUE,"simulado_didactico"
-"P1","Brevicoryne brassicae","L7",25.7,0.21796188049614,1.24353966360055,14.8947650135486,TRUE,"simulado_didactico"
-"P1","Brevicoryne brassicae","L8",16.4,0.19181775398907,1.21144971496737,14.5830157879419,TRUE,"simulado_didactico"
-"P2","Myzus persicae","L0",36.3,0.2459850571978,1.27888046334116,14.6017720839952,TRUE,"simulado_didactico"
-"P2","Myzus persicae","L7",11.5,0.152286647015836,1.1644939873219,16.0378278938351,TRUE,"simulado_didactico"
-"P2","Myzus persicae","L8",29,0.205485016514718,1.22812057929738,16.3870626048556,TRUE,"simulado_didactico"
