@@ -6,17 +6,6 @@ Esta guía relaciona la **Rúbrica general de evaluación final** del curso con 
 
 **[Leer el informe público: Levaduras, pulgones y repollos](https://kcsillik.github.io/visualizacion-levaduras-afidos/).** El sitio de GitHub Pages ya está disponible y fue verificado en esa fecha.
 
-## Evidencias para los cuatro criterios
-
-| Criterio | Peso | Evidencia disponible | Qué revisar antes de entregar |
-|:--|--:|:--|:--|
-| Orden de los datos | **20%** | [Excel original del análisis final](../datos/originales/datos-completos-simulados-2026.xlsx), [CSV procesados](../datos/procesados/), [diccionario](../datos/procesados/diccionario-fuente-simulada.csv), [documentación de las fuentes](../datos/README.md) y carpetas separadas para código, resultados y figuras. Se conserva el Excel anterior de las actividades. | Poder localizar la fuente de cada análisis y explicar variables, unidades y valores ausentes según su documentación. |
-| Reproducibilidad | **20%** | [Instalador de paquetes](../scripts/00-instalar-paquetes.R), [script principal](../scripts/00-ejecutar-final.R), tres módulos de análisis, [49 controles aprobados](../resultados/final/validacion-simulado.csv), [registro de R](../resultados/final/session-info.txt), [fuente Quarto](../index.qmd) y [HTML generado](../docs/index.html). | Que las instrucciones permitan ejecutar el flujo desde el proyecto de RStudio y que el README final incluya el orden de ejecución, las dependencias y los enlaces correctos. |
-| Análisis exploratorio | **30%** | Tres preguntas desarrolladas con resúmenes de abundancia, fecundidad, supervivencia y morfología; [tablas de resultados](../resultados/final/) y observaciones individuales en las figuras. | Poder explicar cómo se calculó cada resumen, qué variación muestran los datos y por qué los resultados se limitan a la simulación. |
-| Audiencia y visualización | **30%** | Una [página narrativa pública](https://kcsillik.github.io/visualizacion-levaduras-afidos/) con tres hallazgos, cuatro tablas y [cinco figuras](../figuras/final/), con títulos, unidades, leyendas y textos alternativos. | Leer personalmente todas las secciones del informe y comprobar que su explicación resulte clara para la audiencia del curso. |
-
-La exploración y la comunicación reúnen el **60%** de la ponderación. Tener los archivos organizados ayuda a reproducir el trabajo; explicar lo que muestran y sus límites sigue siendo parte central de la entrega.
-
 ## Los tres hallazgos del informe
 
 1. **La menor abundancia depende de la especie y del tratamiento.** Al día 28, la mayor reducción descriptiva respecto de L0 corresponde a L8 en *Brevicoryne brassicae* y a L7 en *Myzus persicae*. La [comparación del día 28](../resultados/final/e1-reduccion-dia28-simulado.csv) permite revisar las medias y los porcentajes.
