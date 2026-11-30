@@ -59,54 +59,6 @@ E1 contiene cinco bloques temporales, con dos plantas por combinación de especi
 
 La selección de L8 y L7 se conserva desde la hoja `Seleccion` del Excel. Su regla considera fechas, especies y bloques; el orden de las medias del día 28 no reemplaza esa selección. Los tres ensayos conservan sus propios identificadores: compartir un tratamiento no permite unir sus plantas o individuos como si fueran la misma unidad.
 
-## Cómo reproducir el análisis y el informe
-
-Se necesitan **R**, **RStudio** y la aplicación **Quarto**. El proyecto final utiliza `readxl`, `dplyr`, `tidyr` y `ggplot2` para el análisis, además de `knitr` y `rmarkdown` para el informe.
-
-### 1. Abrir el proyecto
-
-Descarga o clona este repositorio y abre [visualizacion-levaduras-afidos.Rproj](visualizacion-levaduras-afidos.Rproj) en RStudio. La carpeta principal del proyecto debe ser el directorio de trabajo; allí se encuentran `README.md` e `index.qmd`. Los scripts usan rutas relativas a esa carpeta.
-
-### 2. Preparar los paquetes en Console
-
-En la pestaña **Console** de RStudio, ejecuta:
-
-```r
-source("scripts/00-instalar-paquetes.R", encoding = "UTF-8")
-```
-
-El instalador comprueba los paquetes y descarga únicamente los que faltan. Quarto es una aplicación independiente; su instalación se describe en la [guía oficial de Quarto](https://quarto.org/docs/get-started/).
-
-### 3. Ejecutar el análisis en Console
-
-En la misma pestaña **Console**, ejecuta:
-
-```r
-source("scripts/00-ejecutar-final.R", encoding = "UTF-8")
-```
-
-El script importa y valida el Excel, calcula los resúmenes, exporta los CSV, genera cinco gráficos PNG y registra el entorno de R. Las salidas se guardan en `datos/procesados/`, `resultados/final/` y `figuras/final/`. Al repetir la ejecución se actualizan esas salidas; el Excel original se conserva.
-
-La [tabla de validación guardada](resultados/final/validacion-simulado.csv) contiene **49 comprobaciones y 49 resultados `TRUE`**. Incluye revisiones de estructura, identificadores, recuentos y coherencia del seguimiento. Para revisar el resultado de una nueva ejecución en Console:
-
-```r
-table(validacion_final$cumple)
-```
-
-### 4. Generar el informe en Terminal o con Render
-
-Abre [index.qmd](index.qmd) en RStudio y pulsa **Render**. También puedes usar la pestaña **Terminal**, situada junto a Console, desde la carpeta principal del proyecto:
-
-```bash
-quarto render index.qmd
-```
-
-Este comando se escribe en **Terminal**. Los comandos `source(...)` de los pasos anteriores se escriben en **Console**.
-
-El resultado se guarda en `docs/index.html`, que se puede abrir con un navegador. La configuración [_quarto.yml](_quarto.yml) incorpora los recursos al HTML. Al renderizar, Quarto vuelve a ejecutar el análisis desde el Excel y reconstruye las cifras y tablas del relato.
-
-Las versiones de R, los paquetes y el sistema utilizado quedan en [session-info.txt](resultados/final/session-info.txt). El registro de la ejecución conservada corresponde a R 4.6.1 en macOS. Es una referencia del entorno utilizado, no un requisito de versión exacta. El proyecto reproduce el análisis a partir del Excel conservado; no recrea todos los sorteos de la simulación original desde una semilla.
-
 ## Dónde encontrar cada parte
 
 | Carpeta o archivo | Contenido |
