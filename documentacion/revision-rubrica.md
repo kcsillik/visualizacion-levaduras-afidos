@@ -39,19 +39,8 @@ El [sitio público](https://kcsillik.github.io/visualizacion-levaduras-afidos/) 
 
 El README principal se actualiza al final de la secuencia e incluye el enlace público, las instrucciones de ejecución y los enlaces a las guías. Antes de entregar, comprobar que todos abran los archivos correspondientes y que la descripción coincida con el contenido publicado. Cada actualización se registra en su propio commit; la [guía de actualización](guia-actualizacion.md) explica el procedimiento.
 
-### Revisión personal del trabajo
-
-- **Leer el informe completo.** La URL pública ya se comprobó. La portada abierta en Safari y la auditoría estructural no reemplazan la lectura de todas las secciones ni la revisión de su claridad y presentación.
-- **Revisar la explicación y la declaración de IA.** La sección correspondiente de [index.qmd](../index.qmd) identifica el apoyo de ChatGPT y el origen simulado de la base. Debe reflejar el trabajo efectivamente realizado y acompañarse de comprensión de los datos y del código.
-
-### Entregas semanales
-
-Comprobar el registro de entregas en la plataforma del curso. La rúbrica establece un mínimo de **diez entregas exitosas**. Los archivos de [semana 9](../scripts/03-actividad-semana9.R) y [semana 10](../scripts/04-actividad-semana10.R), o el número de commits, no certifican por sí solos ese requisito.
-
 ## Alcance de los requisitos y del análisis
-
-La rúbrica pide una página o notebook único con **tres hallazgos**. En este proyecto se construye con Quarto y se publica con GitHub Pages. La rúbrica no exige ANOVA, GLMM, video ni presentación de diapositivas.
 
 En este proyecto, **todos los datos son simulados**. Las fechas de una planta y los días de un individuo son medidas repetidas, no nuevas réplicas. Los resúmenes agrupan los bloques sin ajustar un modelo; las barras de evolución muestran dispersión mediante desviación estándar. Los intervalos demográficos se importan de la fuente y el flujo no vuelve a ejecutar su bootstrap. Estas decisiones deben acompañar la interpretación y no permiten atribuir eficacia biológica a las cepas.
 
-La comprobación del mínimo de entregas y la comprensión del uso de IA proceden de las indicaciones del curso sobre exigencia de entregas y **Uso de IA generativa**. Esta revisión no asigna una nota ni acredita requisitos que no pueden verificarse desde el repositorio.
+La comprobación del mínimo de entregas y la comprensión del uso de IA proceden de las indicaciones del curso sobre exigencia de entregas y **Uso de IA generativa**. 
