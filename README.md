@@ -126,28 +126,9 @@ Las versiones de R, los paquetes y el sistema utilizado quedan en [session-info.
 - **Demografía:** la tabla de vida y las estimaciones puntuales de R0, rm, lambda y T se recalculan desde los registros diarios y se contrastan con el Excel. Los [intervalos demográficos importados](resultados/final/demografia-ic-importados-simulado.csv) y el bootstrap de la fuente se conservan como material complementario. **El flujo no vuelve a ejecutar ese bootstrap**. Un parámetro de cohorte no equivale a diez estimaciones independientes.
 - **Alcance biológico:** el análisis es descriptivo. La morfología se mide una sola vez al final, por lo que describe tamaño, no tasa de crecimiento. No permite separar por sí sola promoción del crecimiento, tolerancia al daño y resistencia a los pulgones. Los efectos incorporados al generar la simulación no validan una hipótesis experimental.
 
-## Actividades anteriores del curso
-
-Se conserva [datos-simulados-levaduras-afidos.xlsx](datos/datos-simulados-levaduras-afidos.xlsx) como fuente de las actividades anteriores. Es una versión distinta de la simulación: cambian hojas, códigos y estructura del seguimiento. Los scripts de esta sección usan esa fuente y se ejecutan por separado del análisis final.
-
-| Actividad disponible | Archivo |
-|:--|:--|
-| Importación y primeras visualizaciones | [01-importar-datos.R](scripts/01-importar-datos.R) y [02-visualizar-datos.R](scripts/02-visualizar-datos.R). |
-| Exploración inicial de recuentos | [03-eda-simple.R](scripts/03-eda-simple.R) y [figura exploratoria](figuras/eda-crecimiento-poblacional.png). |
-| Semana 9: agrupación, `nest()` y `map()` | [03-actividad-semana9.R](scripts/03-actividad-semana9.R). |
-| Semana 10: validación y diccionario | [04-actividad-semana10.R](scripts/04-actividad-semana10.R). |
-
-Cada script incluye instrucciones y dependencias propias. Por ejemplo, la actividad de la semana 9 utiliza `purrr` y la de la semana 10 utiliza `tibble`. Esta lista identifica los archivos disponibles; la comprobación de las entregas semanales del curso se realiza por separado.
-
-## Documentación e historial de cambios
-
-La [guía de actualización](documentacion/guia-actualizacion.md) explica cómo incorporar el trabajo por etapas. Se registra **un archivo por commit**, con mensajes que describen el cambio, como `Importa y valida los datos simulados`, `Genera gráficos de los datos simulados` o `Actualiza la guía del proyecto`. Así se puede revisar qué se incorporó en cada paso.
-
-La [revisión de la rúbrica](documentacion/revision-rubrica.md) relaciona los criterios con las evidencias disponibles y los pendientes personales. La [guía del código](documentacion/entender-el-codigo.md) y el [registro de verificación](documentacion/verificacion.md) complementan la explicación de cómo se obtienen las salidas.
-
 ## Uso de inteligencia artificial
 
-Se utilizó ChatGPT como apoyo para revisar la rúbrica, organizar la actualización, adaptar y revisar el código de R, proponer visualizaciones y preparar una versión inicial de la redacción. La base de trabajo fue simulada previamente con apoyo de IA. Los resultados numéricos se obtienen del Excel mediante los scripts incluidos en este repositorio. La revisión personal de las salidas y la capacidad de explicar las decisiones del análisis forman parte del trabajo de la autora.
+Se utilizó ChatGPT como apoyo para organizar la actualización, adaptar y revisar el código de R, proponer visualizaciones y preparar una versión inicial de la redacción. La base de trabajo fue simulada previamente con apoyo de IA. Los resultados numéricos se obtienen del Excel mediante los scripts incluidos en este repositorio. La revisión personal de las salidas y la capacidad de explicar las decisiones del análisis forman parte del trabajo de la autora.
 
 ## Referencias de las herramientas
 
