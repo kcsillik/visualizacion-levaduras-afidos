@@ -80,7 +80,9 @@ La selección de L8 y L7 se conserva desde la hoja `Seleccion` del Excel. Su reg
 
 ## Uso de inteligencia artificial
 
-Se utilizó ChatGPT como apoyo para organizar la actualización, adaptar y revisar el código de R, proponer visualizaciones y preparar una versión inicial de la redacción. La base de trabajo fue simulada previamente con apoyo de IA. Los resultados numéricos se obtienen del Excel mediante los scripts incluidos en este repositorio. La revisión personal de las salidas y la capacidad de explicar las decisiones del análisis forman parte del trabajo de la autora.
+Para este proyecto elegí aplicar lo aprendido en el curso a una pregunta de mi tesis sobre el efecto de las levaduras en la interacción entre el repollo y los pulgones. Aporté el diseño de los ensayos que sirvió de base para la simulación, incluidos los tratamientos, las especies de pulgones y las variables de respuesta. Ejecuté el análisis en RStudio, generé el informe con Quarto y publiqué en GitHub los datos, los scripts y las figuras en etapas sucesivas.
+
+Utilicé ChatGPT como apoyo para revisar la rúbrica, organizar la entrega y generar los datos simulados a partir de ese diseño. También lo utilicé para adaptar y revisar el código en R, explorar formas de visualizar los resultados y preparar un primer borrador del texto.
 
 ## Referencias de las herramientas
 
